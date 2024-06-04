@@ -35,3 +35,9 @@ except FileNotFoundError:
 ```python
 ohlcv_df = ohlcv_df.loc[("BAC","2024-02-12 10:30"):("BAC", "2024-02-14 12:00")]
 ```
+# Analysis
+```python
+rows_per_day = ohlcv_df.groupby(ohlcv_df.index.date).size() #per day
+df.index.normalize().nunique #number of days
+ohlcv_df.groupby(pd.Grouper(freq='W')).ngroups #number of weeks
+```
