@@ -50,8 +50,8 @@ h4_close.vbt.realign_closing("1h") #realign resmapled series to given resolution
 h4_open.vbt.realign_opening("1h")
 ```
 ### Define resample function for custom column
-See more in [Binance Data feature config](http://5.161.179.223:8000/static/js/vbt/api/data/custom/binance/index.html#vectorbtpro.data.custom.binance.BinanceData.feature_config).
-
+Example of custom feature config [Binance Data](http://5.161.179.223:8000/static/js/vbt/api/data/custom/binance/index.html#vectorbtpro.data.custom.binance.BinanceData.feature_config).
+Other [reduced functions available](http://5.161.179.223:8000/static/js/vbt/api/generic/nb/apply_reduce/index.html).
 ```python
 from vectorbtpro.utils.config import merge_dicts, Config, HybridConfig
 from vectorbtpro import _typing as tp
