@@ -86,7 +86,7 @@ _feature_config: tp.ClassVar[Config] = HybridConfig(
 basic_data._feature_config = _feature_config
 ```
 
-### Validate resample
+### Validate alignement
 ```python
 t2dataclose = t2data.close.rename("15MIN - realigned").vbt.realign_closing("1T")
 fig = t1data.close.rename("1MIN").vbt.plot()
