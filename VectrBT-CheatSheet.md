@@ -51,7 +51,7 @@ h4_open.vbt.realign_opening("1h")
 ```
 ### Define resample function for custom column
 Example of custom feature config [Binance Data](http://5.161.179.223:8000/static/js/vbt/api/data/custom/binance/index.html#vectorbtpro.data.custom.binance.BinanceData.feature_config).
-Other [reduced functions available](http://5.161.179.223:8000/static/js/vbt/api/generic/nb/apply_reduce/index.html).
+Other [reduced functions available](http://5.161.179.223:8000/static/js/vbt/api/generic/nb/apply_reduce/index.html). (mean, min, max, median, nth ...)
 ```python
 from vectorbtpro.utils.config import merge_dicts, Config, HybridConfig
 from vectorbtpro import _typing as tp
