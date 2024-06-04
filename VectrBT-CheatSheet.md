@@ -1,6 +1,6 @@
 # Plotly
 
-1. MAKE_SUBPLOT Definovat layout
+1. MAKE_SUBPLOT Defines layout
 
 ```python
 fig = vbt.make_subplots(rows=2, cols=1, shared_xaxes=True, 
@@ -8,11 +8,11 @@ fig = vbt.make_subplots(rows=2, cols=1, shared_xaxes=True,
                             # vertical_spacing=0.02, subplot_titles=("Price and Indicators", "Volume"))
 ```
 
-1. ADD_TRACE_KWARGS - definuje umisteni do subpotu
+1. ADD_TRACE_KWARGS - positioning withing subplot
 ```python
 add_trace_kwargs=dict(secondary_y=False,row=1, col=1)
 ```
-1. TRACE_KWARGS - ostatni stylujici atributy pro dany trace
+1. TRACE_KWARGS - other styling of trace
 ```python
 trace_kwargs=dict(name="LONGS",
                   line=dict(color="#ffe476"),
@@ -21,7 +21,7 @@ trace_kwargs=dict(name="LONGS",
                   connectgaps=True)
 ```
 
-## Cely příklad
+## Example
 
 ```python
     fig = vbt.make_subplots(rows=2, cols=1, shared_xaxes=True, 
