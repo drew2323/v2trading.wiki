@@ -1,6 +1,6 @@
 # Plotly
 
-1. MAKE_SUBPLOT Defines layout
+* MAKE_SUBPLOT Defines layout (if more then 1x1 or secondary y axis are required)
 
 ```python
 fig = vbt.make_subplots(rows=2, cols=1, shared_xaxes=True, 
@@ -8,11 +8,17 @@ fig = vbt.make_subplots(rows=2, cols=1, shared_xaxes=True,
                             # vertical_spacing=0.02, subplot_titles=("Price and Indicators", "Volume"))
 ```
 
-1. ADD_TRACE_KWARGS - positioning withing subplot
+Then the different [sr/df generic accessor](http://5.161.179.223:8000/static/js/vbt/api/generic/accessors/index.html#vectorbtpro.generic.accessors.GenericAccessor.areaplot) are added with ADD_TRACE_KWARGS and TRACE_KWARGS. Other types of plot available in [plotting module](http://5.161.179.223:8000/static/js/vbt/api/generic/plotting/index.html)
+
+```python
+close.vbt.plot(fig=fig, add_trace_kwargs=dict(secondary_y=False,row=1, col=1), trace_kwargs=dict(line=dict(color="blue")))
+```
+
+* ADD_TRACE_KWARGS - positioning withing subplot
 ```python
 add_trace_kwargs=dict(secondary_y=False,row=1, col=1)
 ```
-1. TRACE_KWARGS - other styling of trace
+* TRACE_KWARGS - other styling of trace
 ```python
 trace_kwargs=dict(name="LONGS",
                   line=dict(color="#ffe476"),
