@@ -1,4 +1,4 @@
 # Architecture
 
 ## Component overview
-![TradingPlatformOverview drawio (3)](https://github.com/user-attachments/assets/cbbd9cd4-0771-42cc-8860-9adb55c5c90d)
+![TradingPlatformOverview drawio (4)](https://github.com/user-attachments/assets/1c42a067-83a4-47e0-9b04-05d7142d00f0)
