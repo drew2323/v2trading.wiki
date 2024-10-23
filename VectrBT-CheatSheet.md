@@ -212,13 +212,13 @@ day_data = vbt.ParquetData.pull("BAC", filters=[("group", "==", "2024-05-03")])
 vbt.print_dir_tree("BTC-USD")#overeni directory structure
 ```
 ## Filter/Transform
-```python!
+```python
 t1data_filtered = t1data.xloc["2024-02-12 9:30":"2024-02-12 9:40"]
 t5data = t5data.transform(lambda df: df.between_time('09:30', '16:00').dropna())
 
 ```
 # Discover
-```python!
+```python
 vbt.phelp(vbt.talib(“atr”).run) #parameters it accepts
 vbt.phelp(vbt.OLS.run) #indicator OLS
 vbt.pdir(pf) - get available properties and methods
@@ -228,7 +228,7 @@ vbt.pprint(basic_data) #to get correct shape, info about instance
 
 ## Multi-Timeframes
 Create indicator on several timeframes and realign with source timeframe(ready to compare)
-```python!
+```python
 RSI = vbt.talib("RSI").run(
     t1data.get("Close"), 
     skipna=True, 
@@ -242,7 +242,7 @@ rsicko
 rsi_df = RSI.real #(or RSI.unpack())
 ```
 
-```python!
+```python
 bbands = vbt.talib("BBANDS").run(
     t1data.get("Close"), 
     skipna=True, 
@@ -255,12 +255,12 @@ bbands["5T"].plot() #plotting multiindex
 ```
 # Portfolio
 ## Records readables
-```python!
-pf.orders.records_readable
-pf.entry_trades.records_readable 
-pf.exit_trades.records_readable
-pf.trades.records_readable
-pf.positions.records_readable
+```python
+pf.orders.readable
+pf.entry_trades.readable 
+pf.exit_trades.readable
+pf.trades.readable
+pf.positions.readable
 pf.trade_history #human readable df expanding trades with metrics
 
 dd = pf.get_drawdowns().records_readable
@@ -273,7 +273,7 @@ pf.orders.stats(group_by=True)
 ```
 
 ## Fill configuration
-```python!
+```python
 pf = vbt.Portfolio.from_signals(
     sub_data,
     entries=pd.Series([X, O, O, O, O, O, O]),
@@ -305,14 +305,14 @@ pf = vbt.Portfolio.from_signals(
 
 
 ## Plotting
-```python!
+```python
 pf.plot_trade_signals().show() #plot long short entries/exits
 ```
 [Plot Edge ratio](http://5.161.179.223:8000/static/js/vbt/features/analysis/index.html#edge-ratio) `pf.trades.plot_running_edge_ratio()`
 
 
 # Optimalization
-```python!
+```python
 tp_stop = vbt.Param(tp_stop, condition="tp_stop > sl_stop") #conditional hyper parameters
 ```
 ## Pipeline
@@ -356,7 +356,7 @@ cash_deposits_dca = symbol_wrapper.fill(0).vbt.set(
 ## Smarti indexing - xloc
 ```python!
 signal.vbt.xloc["04-26-2024":"04-29-2024"].get() #pdseries or df timeindex
-signal.vbt.xloc[("BAC". "04-26-2024"):("BAC","04-29-2024")].get() #multiindex
+signal.vbt.xloc[("BAC", "04-26-2024"):("BAC","04-29-2024")].get() #multiindex
 entries.vbt.xloc["04-16-2024"].get() #one day
 ```
 # Helpers
